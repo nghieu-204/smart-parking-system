@@ -1,0 +1,225 @@
+/* src/App.css - Đã sửa lỗi hiển thị Thống kê */
+
+/* --- Biến CSS cho màu sắc --- */
+:root {
+  --primary-blue: #007bff;
+  --accent-teal: #17a2b8;
+  --background-light: #f7f9fc;
+  --border-color: #e0e6ed;
+  --text-color: #343a40;
+  --header-color: #1a202c;
+  --error-red: #dc3545;
+  --warning-orange: #ffc107;
+  --admin-action: #4a5568;
+}
+
+/* === Thiết lập cơ bản và Font chữ === */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-light);
+  margin: 0;
+  color: var(--text-color);
+}
+h1,
+h2 {
+  color: var(--header-color);
+}
+
+/* === Khối Chính Dashboard === */
+.dashboard-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: none;
+}
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin-actions button {
+  min-width: 120px;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: none;
+}
+.admin-actions .reset {
+  background-color: var(--admin-action);
+  color: white;
+}
+.admin-actions .reset:hover {
+  background-color: #3f4a5a;
+}
+.logout-button {
+  background-color: #6c757d;
+}
+.logout-button:hover {
+  background-color: #5a6268;
+}
+
+/* === [QUAN TRỌNG] BỐ CỤC 3 CỘT VÀ CÂN XỨNG === */
+.top-action-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) {
+  .top-action-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Style chung cho các thẻ Action Card (Sắc nét, Vuông) --- */
+.action-card {
+  background-color: #ffffff;
+  padding: 2.5rem 2rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+}
+.card-header {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+  margin-bottom: 2rem;
+}
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Căn giữa dọc */
+  align-items: center; /* Căn giữa ngang */
+}
+
+/* [CẢI THIỆN] Style cho khối Thống kê */
+.stats-card .card-body {
+  padding-top: 0;
+}
+.stats-display {
+  text-align: center;
+  width: 100%;
+}
+.stats-value {
+  /* [SỬA LỖI & PHÓNG TO] Kích thước chữ to hơn và màu xanh nổi bật */
+  font-size: 7rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  display: block;
+  line-height: 1;
+}
+.card-unit {
+  display: none;
+} /* [ĐÃ XÁC NHẬN] Luôn ẩn chữ "chiếc xe" */
+
+/* --- Style cho Form Cài đặt & Thêm thẻ (Cột 2 & 3) --- */
+.settings-form {
+  gap: 1rem;
+}
+.input-group label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+.input-group input {
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ced4da;
+  box-sizing: border-box;
+  width: 100%;
+}
+.settings-form button {
+  background-color: var(--primary-blue);
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  padding: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: none;
+  color: white;
+}
+.settings-form button:hover {
+  background-color: #0056b3;
+}
+
+/* === Quản lý Thẻ & Bảng === */
+.widget-container {
+  background-color: #ffffff;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  grid-column: 1 / -1;
+}
+.widget-container h2 {
+  color: var(--primary-blue);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* Style cho Bảng */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-color);
+}
+th,
+td {
+  padding: 15px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 1rem;
+  text-align: left;
+}
+th {
+  background-color: #f8f9fa;
+  color: var(--text-color);
+  font-weight: 600;
+}
+.actions-cell {
+  gap: 8px;
+}
+.actions-cell .action-button {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: none;
+  color: white;
+}
+.action-button.edit {
+  background-color: var(--primary-blue);
+}
+.action-button.reset {
+  background-color: var(--warning-orange);
+  color: var(--text-color);
+}
+.action-button.delete {
+  background-color: var(--error-red);
+}
+.action-button:hover {
+  opacity: 0.9;
+}
